@@ -10,8 +10,13 @@ $test="$run\test"
 New-Item -ItemType Directory -Force -Path $Cache,$stage,$test | Out-Null
 function Get-PearlArchive($file,$url,$hash,$dest){
     $z=Join-Path $Cache $file
-    if(!(Test-Path -LiteralPath $z)){Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $z}
-    if((Get-FileHash -LiteralPath $z).Hash -ne $hash){throw "Checksum mismatch for $file"}
+    if(!(Test-Path -LiteralPath $z) -or (Get-FileHash -LiteralPath $z).Hash -ne $hash){
+        # SourceForge serves an HTML download page to browser-like user agents.
+        $temp=Join-Path $run $file
+        Invoke-WebRequest -UseBasicParsing -UserAgent 'PowerShell' -Uri $url -OutFile $temp
+        if((Get-FileHash -LiteralPath $temp).Hash -ne $hash){throw "Checksum mismatch for $file"}
+        Copy-Item -LiteralPath $temp -Destination $z -Force
+    }
     Expand-Archive -LiteralPath $z -DestinationPath $dest
 }
 Get-PearlArchive 'python.zip' 'https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip' '9E35319BFFEDAB8B36AD44D8F377CB4F1733BCEC257A0B6D04D94F01486DDB38' "$stage\runtime"
