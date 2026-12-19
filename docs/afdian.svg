@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="30" viewBox="0 0 106 30" role="img" aria-label="爱发电">
+  <rect width="106" height="30" rx="15" fill="#7348c5"/>
+  <path d="M22 22C19 19 13 15 14 11.5C15 7 20 7 22 11C24 7 29 7 30 11.5C31 15 25 19 22 22Z" fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="41" y="20" fill="white" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="600">爱发电</text>
+</svg>

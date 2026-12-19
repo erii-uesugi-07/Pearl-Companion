@@ -1,0 +1,26 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="龙娘 · 表情" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ShowActivated="False" ShowInTaskbar="False"
+ Focusable="False" IsHitTestVisible="False" Topmost="True" ResizeMode="NoResize" Width="126" Height="116">
+ <Viewbox Stretch="Uniform">
+  <Grid Name="Thought" Width="126" Height="116" RenderTransformOrigin=".5,.7">
+   <Canvas Name="Shell" RenderTransformOrigin=".5,.5">
+    <Canvas.Effect><DropShadowEffect BlurRadius="6" ShadowDepth="2" Color="#452B70" Opacity=".24"/></Canvas.Effect>
+    <Ellipse Canvas.Left="13" Canvas.Top="12" Width="100" Height="66" Stroke="#503976" StrokeThickness="3">
+     <Ellipse.Fill><LinearGradientBrush StartPoint=".5,.3" EndPoint=".5,1"><GradientStop Color="#FFFFFF"/><GradientStop Color="#F6F2FF" Offset="1"/></LinearGradientBrush></Ellipse.Fill>
+    </Ellipse>
+    <Ellipse Name="BigDot" Canvas.Left="47" Canvas.Top="83" Width="13" Height="10" Fill="White" Stroke="#503976" StrokeThickness="2.5" RenderTransformOrigin=".5,.5"/>
+    <Ellipse Name="SmallDot" Canvas.Left="38" Canvas.Top="98" Width="9" Height="8" Fill="White" Stroke="#503976" StrokeThickness="2.2" RenderTransformOrigin=".5,.5"/>
+   </Canvas>
+   <Grid Name="Expression" Height="66" VerticalAlignment="Top" Margin="0,12,0,0">
+    <TextBlock Name="Mood" Text="?" FontFamily="Segoe UI" FontSize="33" FontWeight="Bold" Foreground="#734FC3"
+     HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin=".5,.5"/>
+    <StackPanel Name="Thinking" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,9">
+     <TextBlock Text="思考中" FontFamily="Microsoft YaHei UI" FontWeight="SemiBold" FontSize="11" Foreground="#67558D"/>
+     <Ellipse Name="Pause1" Width="2.5" Height="2.5" Fill="#865EC6" Margin="3,6,0,0"/>
+     <Ellipse Name="Pause2" Width="2.5" Height="2.5" Fill="#865EC6" Margin="2,6,0,0"/>
+     <Ellipse Name="Pause3" Width="2.5" Height="2.5" Fill="#865EC6" Margin="2,6,0,0"/>
+    </StackPanel>
+   </Grid>
+  </Grid>
+ </Viewbox>
+</Window>

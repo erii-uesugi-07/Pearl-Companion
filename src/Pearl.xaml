@@ -1,0 +1,14 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="龙娘 · 上下文助手" Background="Transparent" WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Topmost="True" ShowInTaskbar="False" Width="164" Height="164" FontFamily="Microsoft YaHei UI" UseLayoutRounding="True">
+ <Grid Cursor="Hand" Name="Body" ClipToBounds="True" ToolTipService.InitialShowDelay="1600">
+  <Grid Name="Breath" RenderTransformOrigin="0.5,1">
+  <Grid Name="Pose" RenderTransformOrigin="0.5,0.5">
+   <Image Name="Dragon" Stretch="Uniform" RenderTransformOrigin="0.5,0.96" RenderOptions.BitmapScalingMode="HighQuality">
+    <Image.RenderTransform><ScaleTransform/></Image.RenderTransform>
+   </Image>
+  </Grid>
+  </Grid>
+  <Border Name="Badge" CornerRadius="11" Background="#EF392F51" HorizontalAlignment="Center" VerticalAlignment="Bottom" Padding="9,3" Margin="0,0,0,3" BorderThickness="1" BorderBrush="#EDFCF6FF" Visibility="Collapsed" IsHitTestVisible="False">
+   <StackPanel Orientation="Horizontal"><Ellipse Name="Dot" Width="6" Height="6" Fill="#BDA4FF" Margin="0,0,6,0"/><TextBlock Name="Pct" Foreground="White" FontSize="11" FontWeight="SemiBold" Text="正在连接"/></StackPanel>
+  </Border>
+ </Grid>
+</Window>
